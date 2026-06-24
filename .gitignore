@@ -1,0 +1,68 @@
+# =============================================================================
+# Starshot .gitignore
+# =============================================================================
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ----- Ground station logs (kept locally; archive per-flight by hand) -----
+ground_station/logs/
+ground_station/*.csv
+
+# ----- Simulation outputs -----
+simulation/*.png
+simulation/output/
+
+# ----- PlatformIO / Arduino build artifacts -----
+firmware/flight_computer/.pio/
+firmware/flight_computer/.pioenvs/
+firmware/flight_computer/.piolibdeps/
+firmware/flight_computer/.vscode/
+firmware/flight_computer/build/
+firmware/flight_computer/*.elf
+firmware/flight_computer/*.bin
+firmware/flight_computer/*.hex
+firmware/flight_computer/*.map
+
+# ----- 3D / CAD intermediates -----
+3d_models/*.bak
+3d_models/_archive/
+3d_models/*.stl_       # Fusion temp exports
+3d_models/output/
+
+# ----- IDE / OS -----
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----- Node / JS (if ever added) -----
+node_modules/
+dist/
+build/
+
+# ----- Local tooling -----
+.claude/settings.local.json
+
+# ----- Secrets / sensitive (never commit) -----
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+.env
+.env.*
